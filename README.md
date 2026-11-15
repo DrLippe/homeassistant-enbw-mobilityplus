@@ -133,3 +133,12 @@ and a `Ladehistorie` sensor whose `sessions` attribute contains at most
 50 recently completed sessions. Missing session prices stay unknown rather
 than being estimated. These native cards work independently of the JavaScript
 tariff card and do not make extra EnBW API calls.
+
+## Failed setup: hourly retry
+
+If EnBW login or the initial history fetch fails, Home Assistant retries the
+integration setup after **at least 3600 seconds** (about one hour), using
+`ConfigEntryNotReady(retry_after=3600)` rather than rapid 5/10/20-second
+retries. This affects failed initial setup only; successful sessions retain
+normal token refresh, hourly history updates, and adaptive live monitoring.
+Manual reloads and Home Assistant restarts can initiate a new setup attempt.

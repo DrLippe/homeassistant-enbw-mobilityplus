@@ -103,7 +103,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     except Exception as exc:
         _LOGGER.error("EnBW mobility+ Einrichtung nicht abgeschlossen: %s", diagnostic_message(exc))
         await hass.async_add_executor_job(provider.close)
-        raise ConfigEntryNotReady("EnBW mobility+ login/API unavailable; will retry") from exc
+        raise ConfigEntryNotReady(
+            "EnBW mobility+ login/API unavailable; retry in about one hour",
+            retry_after=3600,
+        ) from exc
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = {"history": coordinator, "live": live}
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
